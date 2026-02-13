@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi esposita hermosa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --fondo1:#0a0014;
+  --fondo2:#1a0028;
+  --tarjeta:rgba(255,255,255,0.08);
+  --texto:#ffffff;
+  --rosa:#ff77aa;
+}
+
+body.modo-noche{
+  --fondo1:#05000a;
+  --fondo2:#0d0016;
+  --tarjeta:rgba(255,255,255,0.12);
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--fondo1),var(--fondo2));
+  color:var(--texto);
+  font-family:'Segoe UI',Arial,sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  transition:1s;
+}
+
+/* ===== TÍTULO ===== */
+.titulo{
+  font-size:34px;
+  margin-top:35px;
+  background:linear-gradient(90deg,#ff77aa,#ffd1dc,#ff77aa);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:brillo 6s infinite,latido 2.5s infinite;
+}
+
+.subtitulo{opacity:.9}
+
+/* ===== BOTONES ===== */
+.boton{
+  background:linear-gradient(90deg,#ff77aa,#ff4d88);
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  color:white;
+  cursor:pointer;
+  margin:10px;
+  box-shadow:0 0 15px rgba(255,105,180,.6);
+}
+.boton:hover{transform:scale(1.05)}
+
+/* ===== CARRUSEL ===== */
+.carrusel{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  gap:15px;
+  padding:20px;
+}
+.carrusel img{
+  width:260px;
+  border-radius:20px;
+  scroll-snap-align:center;
+  box-shadow:0 0 20px rgba(255,105,180,.6);
+}
+
+/* ===== CARTA ===== */
+.carta{
+  background:var(--tarjeta);
+  margin:30px 20px;
+  padding:30px;
+  border-radius:25px;
+  font-size:18px;
+  line-height:1.8;
+  text-align:justify;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 25px rgba(255,105,180,.25);
+}
+
+/* ✨ TEXTO ANIMADO */
+.carta p{
+  opacity:0;
+  transform:translateY(15px);
+  animation:aparecer 1.2s forwards;
+  animation-delay:var(--delay);
+  text-shadow:0 0 8px rgba(255,182,193,.25);
+}
+
+/* ===== CONTADOR ===== */
+.contador{
+  font-size:18px;
+  margin:20px;
+  opacity:.9;
+}
+
+/* ===== FINAL ===== */
+.final{
+  margin:35px 20px;
+  font-size:18px;
+  opacity:.8;
+  animation:fade 4s;
+}
+
+/* ===== CORAZONES ===== */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:subir 8s linear infinite;
+  opacity:.7;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes brillo{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+@keyframes latido{
+  50%{transform:scale(1.05)}
+}
+@keyframes aparecer{
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes subir{
+  to{transform:translateY(-110vh);opacity:0}
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="titulo">Para mi esposita hermosa</h1>
+<div class="subtitulo">❤️ 18 meses juntos ❤️</div>
+
+<button class="boton" onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">
+Leer desde el corazón 💌
+</button>
+
+<button class="boton" onclick="document.body.classList.toggle('modo-noche')">
+🌙 Modo noche romántico
+</button>
+
+<!-- CARRUSEL -->
+<div class="carrusel">
+  <img src="img/foto1.jpg">
+  <img src="img/foto2.jpg">
+  <img src="img/foto3.jpg">
+  <img src="img/foto4.jpg">
+  <img src="img/foto5.jpg">
+</div>
+
+<!-- CONTADOR -->
+<div class="contador" id="contador"></div>
+
+<!-- CARTA -->
+<div class="carta" id="carta">
+  <p style="--delay:.2s">Hoy cumplimos 18 meses juntos, y mientras escribo estas palabras, mi corazón se llena de gratitud por tenerte en mi vida. No fue casualidad encontrarnos, fue una bendición que llegó para quedarse.</p>
+  <p style="--delay:.6s">Gracias por ser mi compañera, mi apoyo y mi refugio. Por estar en los días buenos y también en los difíciles, por tu paciencia, tu amor sincero y esa manera tan tuya de hacerme sentir en casa con solo una mirada.</p>
+  <p style="--delay:1s">Cada recuerdo contigo es un regalo, cada risa compartida, cada abrazo, cada momento vivido. A tu lado he aprendido que el amor verdadero no es perfecto, pero sí real, fuerte y lleno de compromiso.</p>
+  <p style="--delay:1.4s">Hoy celebro no solo el tiempo que llevamos juntos, sino todo lo que hemos construido y lo que aún nos falta por vivir. Sueño con seguir caminando de tu mano, creciendo juntos, apoyándonos siempre y eligiéndonos cada día.</p>
+  <p style="--delay:1.8s">Este pequeño espacio en internet es solo una muestra de lo grande que es lo que siento por ti. Gracias por existir, por ser tú, por ser mi esposa. Te amo más de lo que te imaginas, Te Amo Mi Esposa Hermosa</p>
+</div>
+
+<div class="final">Y esto… es solo el comienzo de nuestra historia ❤️</div>
+
+<script>
+/* CONTADOR */
+const inicio=new Date("2024-02-12");
+const hoy=new Date();
+const dias=Math.floor((hoy-inicio)/(1000*60*60*24));
+document.getElementById("contador").innerHTML=`⏳ ${dias} días caminando juntos ❤️`;
+
+/* CORAZONES */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},900);
+</script>
+
+</body>
+</html>
